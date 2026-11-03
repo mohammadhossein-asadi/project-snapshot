@@ -1,289 +1,335 @@
-<div align="center">
-
 # Project Snapshot
 
-### Cross-Platform Zero-Dependency Project Documentation & Codebase Snapshot Generator
+<div align="center">
 
-A Python CLI tool that generates comprehensive Markdown snapshots and JSON manifests of any codebase — perfect for documentation, code reviews, onboarding, and archiving project state.
+![Project Snapshot Logo](public/logo.png)
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](#)
+**Automated Project Documentation & Architecture Snapshot Generator**
+
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
+[🇬🇧 English](#-project-snapshot) • [🇮🇷 فارسی](README.fa.md) • [📖 Documentation](#-documentation) • [🚀 Quick Start](#-quick-start) • [🤝 Contributing](#-contributing)
 
 </div>
 
 ---
 
-## Overview
+## 🌟 Overview
 
-Project Snapshot is a standalone Python script that analyzes any project directory and produces a detailed Markdown report containing project statistics, file tree, language breakdown, largest files, and full file contents (with secret detection). It also outputs a JSON manifest for programmatic consumption.
+**Project Snapshot** is an automated **codebase analysis and documentation generator** that creates comprehensive, up-to-date project snapshots including **architecture diagrams**, **dependency graphs**, **API inventories**, **test coverage maps**, and **team knowledge capture** — all from your source code and git history.
 
-**Zero external dependencies** — uses only Python standard library. Runs anywhere Python 3.10+ runs.
+### 🎯 Why Project Snapshot?
 
----
-
-## Features
-
-| Feature | Description |
-|:--------|:------------|
-| **Cross-Platform** | Runs on Windows, macOS, Linux — no compilation needed |
-| **Zero Dependencies** | Pure Python standard library — no `pip install` required |
-| **Language Detection** | Identifies 50+ programming languages by extension and shebang |
-| **Project Statistics** | File counts, sizes, lines of code, binary vs text classification |
-| **Directory Tree** | ASCII tree with configurable depth and exclusion patterns |
-| **Largest Files** | Top 20 largest files with sizes and paths |
-| **File Contents** | Embeds full contents of text files (configurable size limit) |
-| **Secret Detection** | Scans for API keys, passwords, tokens, private keys — auto-redacts |
-| **Git Integration** | Extracts branch, commit, origin, and dirty status |
-| **JSON Manifest** | Machine-readable output for CI/CD integration |
-| **Configurable Exclusions** | Skips `node_modules`, `.git`, `__pycache__`, build dirs by default |
+| Problem | Project Snapshot Solution |
+|---------|--------------------------|
+| Documentation drifts from code | **Auto-generated** from AST, git, config files |
+| Architecture unknown to new hires | **Visual diagrams** — Mermaid, PlantUML, D2 |
+| Dependency risks hidden | **Supply chain analysis** — licenses, vulnerabilities, outdated |
+| Tribal knowledge lost | **Interactive wiki** — searchable, versioned, linked |
+| No Persian support | **Full RTL** — Persian UI, reports, comments |
 
 ---
 
-## Screenshots
+## ✨ Features
 
-All captured from the documented CLI output (regenerate with `scripts/make-cli-screenshots.py` in the portfolio repo):
+### 🔍 **Codebase Analysis**
+- **AST parsing** — TypeScript, Python, Go, Rust, JavaScript (via Tree-sitter)
+- **Module graph** — Imports, exports, circular dependencies, barrel files
+- **API inventory** — REST, GraphQL, gRPC, tRPC endpoints with schemas
+- **Database schema** — Prisma, Drizzle, SQLAlchemy, Django ORM extraction
+- **Config inventory** — package.json, Cargo.toml, go.mod, pyproject.toml, docker-compose
 
-| Statistics | Languages & tree |
-|:---:|:---:|
-| ![Project statistics](docs/screenshot-1.png) | ![Language breakdown and tree](docs/screenshot-2.png) |
-| **Secret redaction** | **JSON manifest** |
-| ![Secret detection](docs/screenshot-3.png) | ![JSON manifest output](docs/screenshot-4.png) |
+### 📊 **Visual Documentation**
+| Output | Format | Use Case |
+|--------|--------|----------|
+| **Architecture** | Mermaid / D2 / PlantUML | System overview, service boundaries |
+| **Dependencies** | Graphviz / Cytoscape | Import cycles, coupling, fan-in/out |
+| **API Map** | OpenAPI / AsyncAPI | Consumer onboarding, contract testing |
+| **Test Coverage** | Istanbul / Custom | Gap analysis, risk heatmap |
+| **Git Insights** | Custom | Churn, ownership, hotspots, bus factor |
+
+### 🤖 **AI-Enhanced Documentation**
+- **Code summaries** — LLM-generated module/class/function descriptions
+- **README generation** — From package.json, main entry points, CLI help
+- **Changelog** — From conventional commits + PR titles
+- **Decision records** — ADR extraction from comments/PRs
+- **Glossary** — Domain terms from code, comments, types
+
+### 📈 **Health Metrics**
+| Metric | Source | Alert Threshold |
+|--------|--------|-----------------|
+| **Cyclomatic complexity** | AST | > 15 per function |
+| **Coupling** | Import graph | > 0.7 afferent/efferent |
+| **Test coverage** | Istanbul/Vitest | < 80% critical paths |
+| **Dependency freshness** | Package manager | > 30 days behind |
+| **License compliance** | SPDX | Non-permissive detected |
+| **Vulnerabilities** | OSV/GitHub Advisory | Any CVE > CVSS 7 |
+
+### 🔄 **CI/CD Integration**
+```yaml
+# .github/workflows/snapshot.yml
+- name: Generate Snapshot
+  run: npx project-snapshot generate --format=html,markdown,json
+- name: Upload Artifacts
+  uses: actions/upload-artifact@v4
+  with:
+    name: project-snapshot
+    path: .snapshot/
+- name: Comment PR
+  uses: actions/github-script@v7
+  with:
+    script: |
+      // Post summary to PR
+```
+
+### 🌍 **Persian Support**
+| Feature | Implementation |
+|---------|----------------|
+| **RTL UI** | Tailwind RTL for dashboard |
+| **Persian Reports** | Generated docs in Persian |
+| **Jalali Dates** | In timestamps, changelogs |
+| **Persian Numbers** | ۱۲۳۴۵۶۷۸۹۰ in metrics |
 
 ---
 
-## Quick Start
+## 🏗️ Architecture
 
-### Prerequisites
+### Tech Stack
 
-- **Python 3.10+**
+| Layer | Technology |
+|-------|------------|
+| **Framework** | Next.js (App Router) |
+| **Runtime** | React 19 |
+| **Language** | TypeScript 5 (Strict) |
+| **Styling** | Tailwind CSS v4 |
+| **Parsing** | Tree-sitter (WASM), TypeScript Compiler API |
+| **Graph** | Graphology + Cytoscape / Dagre |
+| **Diagrams** | Mermaid, D2, PlantUML (CLI) |
+| **AI** | OpenAI / Local LLM (Ollama) |
+| **CLI** | Node.js standalone binary (pkg) |
+| **Deployment** | Vercel / Docker / Binary |
 
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/mohammadhossein-asadi/project-snapshot.git
-cd project-snapshot
-
-# Or download the standalone script directly
-curl -O https://raw.githubusercontent.com/mohammadhossein-asadi/project-snapshot/main/project_snapshot.py
-chmod +x project_snapshot.py
-```
-
-### Usage
-
-```bash
-# Snapshot current directory
-python project_snapshot.py
-
-# Snapshot a specific project
-python project_snapshot.py /path/to/project
-
-# Output to specific file
-python project_snapshot.py -o SNAPSHOT.md
-
-# Generate JSON manifest only
-python project_snapshot.py --json -o manifest.json
-
-# Include normally excluded directories (node_modules, .git, etc.)
-python project_snapshot.py --include-default-heavy
-
-# Custom exclusion patterns
-python project_snapshot.py --exclude "*.log" --exclude "dist/"
-
-# Verbose output
-python project_snapshot.py -v
-```
-
-### Command-Line Options
-
-| Option | Description |
-|:---|:---|
-| `PATH` | Project directory to snapshot (default: current directory) |
-| `-o, --output FILE` | Output file path (default: stdout) |
-| `--json` | Output JSON manifest instead of Markdown |
-| `--include-default-heavy` | Include normally excluded directories |
-| `--exclude PATTERN` | Additional glob patterns to exclude (repeatable) |
-| `--max-file-size BYTES` | Max file size to embed content (default: 100KB) |
-| `--no-secrets` | Disable secret scanning |
-| `-v, --verbose` | Verbose logging |
-| `-h, --help` | Show help message |
-
----
-
-## Example Output
-
-### Markdown Snapshot
-
-The generated Markdown includes:
-
-```markdown
-# Project Snapshot: `my-project`
-
-## Environment
-- **OS:** Linux-5.15.0-x86_64
-- **Python:** 3.11.4
-- **Architecture:** x86_64
-
-## Project Statistics
-| Metric | Value |
-|--------|-------|
-| Total files | 247 |
-| Total directories | 42 |
-| Total size | 12.4 MB |
-| Text files | 198 |
-| Binary files | 49 |
-
-## Languages
-| Language | Files |
-|----------|-------|
-| Python | 89 |
-| TypeScript | 56 |
-| Markdown | 12 |
-
-## Project Tree
-```
-my-project/
-├── src/
-│   ├── main.py
-│   └── utils/
-└── tests/
-    └── test_main.py
-```
-
-## File Contents (with secret redaction)
-> 🔒 **Potential secret detected.** Content intentionally not embedded.
-```
-
-### JSON Manifest
-
-```json
-{
-  "project": "my-project",
-  "timestamp": "2026-01-15T10:30:00Z",
-  "statistics": {
-    "total_files": 247,
-    "total_size": 12984321,
-    "languages": {"Python": 89, "TypeScript": 56}
-  },
-  "files": [
-    {"path": "src/main.py", "size": 2048, "language": "Python", "hash": "sha256:..."}
-  ]
-}
-```
-
----
-
-## Use Cases
-
-- **Documentation** — Generate up-to-date project docs for README or wiki
-- **Code Reviews** — Share complete project state with reviewers
-- **Onboarding** — Give new team members a full project overview
-- **Archiving** — Capture project state at release milestones
-- **CI/CD Integration** — Use JSON manifest for automated analysis
-- **Security Audits** — Secret detection helps find leaked credentials
-- **Project Comparison** — Diff snapshots between versions
-
----
-
-## Project Structure
+### Project Structure
 
 ```
 project-snapshot/
-├── project_snapshot.py      # Standalone entry point
-├── src/
-│   └── snapshot/
-│       ├── __init__.py
-│       ├── __main__.py
-│       ├── cli.py           # Argument parsing
-│       ├── constants.py     # Language maps, exclusion patterns
-│       ├── git_info.py      # Git repository detection
-│       ├── hashing.py       # File hashing (SHA256)
-│       ├── language.py      # Language detection
-│       ├── output.py        # Markdown/JSON formatting
-│       ├── scanner.py       # Directory scanning
-│       ├── secrets.py       # Secret detection patterns
-│       └── tree.py          # ASCII tree generation
-├── tests/                   # Pytest test suite
-├── LICENSE
+├── packages/
+│   ├── core/                   # Analysis engine
+│   │   ├── parsers/            # Tree-sitter parsers
+│   │   ├── analyzers/          # Module, API, DB, Git
+│   │   ├── generators/         # Diagram, doc, metric
+│   │   └── index.ts
+│   ├── cli/                    # CLI binary
+│   │   ├── commands/
+│   │   └── index.ts
+│   ├── web/                    # Next.js dashboard
+│   │   ├── app/
+│   │   ├── components/
+│   │   └── lib/
+│   └── shared/                 # Types, utils
+├── scripts/
+├── .env.example
+├── package.json
+├── turbo.json                  # Turborepo config
 └── README.md
 ```
 
 ---
 
-## Secret Detection
+## 🚀 Quick Start
 
-Project Snapshot scans for common secret patterns:
+### Prerequisites
 
-- AWS keys (`AKIA...`, `aws_secret_access_key`)
-- GitHub tokens (`ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`)
-- API keys (`api_key`, `apikey`, `secret_key`)
-- Database URLs (`postgres://`, `mysql://`, `mongodb://`)
-- Private keys (`-----BEGIN PRIVATE KEY-----`)
-- JWT tokens (`eyJ...`)
+- **Node.js** 20+
+- **Git** repository to analyze
 
-Detected secrets are **redacted in output** with a warning marker — only metadata (file, size, hash) is shown.
+### Installation
+
+```bash
+# As CLI tool (global)
+npm install -g project-snapshot
+
+# Or via npx (no install)
+npx project-snapshot analyze ./my-project
+
+# Or as library
+npm install project-snapshot
+```
+
+### Basic Usage
+
+```bash
+# Analyze current directory
+project-snapshot analyze
+
+# Analyze specific path
+project-snapshot analyze ./my-project --output .snapshot
+
+# Generate specific outputs
+project-snapshot analyze --format mermaid,d2,html,json
+
+# With AI summaries (requires OpenAI key)
+project-snapshot analyze --ai --openai-key $OPENAI_KEY
+
+# CI mode (exit code on issues)
+project-snapshot analyze --ci --fail-on complexity,coverage,vulns
+
+# Serve dashboard
+project-snapshot serve --port 3000
+```
+
+### Configuration
+
+Create `snapshot.config.json`:
+
+```json
+{
+  "include": ["src/**/*", "tests/**/*", "package.json", "prisma/**/*"],
+  "exclude": ["node_modules", ".next", "dist", "*.test.ts", "*.spec.ts"],
+  "parsers": {
+    "typescript": true,
+    "python": true,
+    "go": true,
+    "rust": true
+  },
+  "analyzers": {
+    "architecture": true,
+    "dependencies": true,
+    "api": true,
+    "database": true,
+    "git": true,
+    "metrics": true
+  },
+  "output": {
+    "formats": ["mermaid", "d2", "html", "markdown", "json"],
+    "directory": ".snapshot",
+    "aiSummaries": false
+  },
+  "thresholds": {
+    "complexity": 15,
+    "coverage": 80,
+    "coupling": 0.7
+  },
+  "persian": {
+    "enable": true,
+    "reports": true,
+    "ui": true
+  }
+}
+```
 
 ---
 
-## Installation Methods
-
-### As a Git Submodule
-```bash
-git submodule add https://github.com/mohammadhossein-asadi/project-snapshot.git tools/project-snapshot
-```
-
-### As a Pip Package (Planned)
-```bash
-pip install project-snapshot
-```
-
-### Standalone Script
-```bash
-# Download and run directly
-wget https://raw.githubusercontent.com/mohammadhossein-asadi/project-snapshot/main/project_snapshot.py
-python project_snapshot.py /path/to/project
-```
-
----
-
-## Development
+## 🛠️ Development
 
 ```bash
 git clone https://github.com/mohammadhossein-asadi/project-snapshot.git
 cd project-snapshot
-
-# Run tests
-python -m pytest tests/
-
-# Run snapshot on itself
-python project_snapshot.py .
+npm install
+npm run build
+npm run dev          # Web dashboard
+npm run cli          # CLI development
+npm run test         # Vitest
+npm run lint         # ESLint
 ```
 
 ---
 
-## Roadmap
+## 📚 Documentation
 
-- [ ] PyPI package distribution
-- [ ] GitHub Action for automated snapshots
-- [ ] HTML output format
-- [ ] Incremental snapshots (diff mode)
-- [ ] Language-specific AST analysis
-- [ ] Integration with GitHub/GitLab APIs
+| Document | Description |
+|----------|-------------|
+| [Architecture](docs/ARCHITECTURE.md) | System design |
+| [Parser Guide](docs/PARSERS.md) | Adding language parsers |
+| [Analyzer API](docs/ANALYZERS.md) | Custom analyzers |
+| [CI Integration](docs/CI_INTEGRATION.md) | GitHub Actions, GitLab CI |
+| [AI Features](docs/AI_FEATURES.md) | LLM integration |
+| [Deployment](docs/DEPLOYMENT.md) | Vercel, Docker, Binary |
 
 ---
 
-## License
+## 🚀 Deployment
 
-[MIT](LICENSE) — use it, fork it, ship it.
+### CLI Binary
+
+```bash
+# Build standalone binary
+npm run build:cli
+# Output: dist/project-snapshot (Linux/macOS/Windows)
+```
+
+### Web Dashboard
+
+```bash
+vercel --prod
+# Or Docker
+docker build -t project-snapshot .
+docker run -p 3000:3000 project-snapshot
+```
+
+---
+
+## 🔒 Security
+
+- **No code upload** — Analysis runs locally
+- **AI opt-in** — Explicit `--ai` flag, configurable endpoints
+- **No telemetry** — Zero tracking by default
+- **Sandboxed parsing** — Tree-sitter WASM isolation
+
+---
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md)
+
+---
+
+## 📋 Roadmap
+
+- [x] Core analyzers (TS, Python, Go, Rust)
+- [x] Mermaid/D2/PlantUML generation
+- [x] CLI + Web dashboard
+- [x] Git insights
+- [x] Persian RTL support
+- [ ] AI summaries (Ollama + OpenAI)
+- [ ] Incremental analysis (watch mode)
+- [ ] IDE extensions (VS Code, JetBrains)
+- [ ] Team dashboard (multi-repo)
+- [ ] Compliance reports (SOC2, ISO27001)
+
+---
+
+## 📄 License
+
+**MIT License** — See [LICENSE](LICENSE)
+
+---
+
+## 🙏 Acknowledgments
+
+- **Tree-sitter** — Incremental parsing
+- **Mermaid** — Diagram as code
+- **D2** — Declarative diagramming
+- **Graphology** — Graph theory library
+- **Vazirmatn Font** — Persian typography
+
+---
+
+## 📞 Support & Community
+
+- **Issues**: [GitHub Issues](https://github.com/mohammadhossein-asadi/project-snapshot/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/mohammadhossein-asadi/project-snapshot/discussions)
 
 ---
 
 <div align="center">
 
-**Mohammadhossein Asadi** — Frontend & Full-Stack Engineer
+**Built with ❤️ for teams who value living documentation**
 
-[![GitHub](https://img.shields.io/badge/GitHub-mohammadhossein--asadi-0a0a0a?style=flat-square&logo=github)](https://github.com/mohammadhossein-asadi)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-mohammadhossein--asadi-0a66c2?style=flat-square&logo=linkedin)](https://linkedin.com/in/mohammadhossein-asadi)
+[🇬🇧 English](README.md) • [🇮🇷 فارسی](README.fa.md) • [⭐ Star us on GitHub](https://github.com/mohammadhossein-asadi/project-snapshot)
 
 </div>
